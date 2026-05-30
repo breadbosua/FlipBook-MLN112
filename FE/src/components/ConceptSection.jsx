@@ -11,20 +11,23 @@ const ConceptSection = () => {
 
   useGSAP(() => {
     const cards = gsap.utils.toArray('.concept-card');
-    
+
     cards.forEach((card, i) => {
-      gsap.from(card, {
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-        delay: i * 0.1
-      });
+      gsap.fromTo(card, 
+        { y: 50, opacity: 0 },
+        {
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          },
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power3.out',
+          delay: i * 0.1
+        }
+      );
     });
   }, { scope: container });
 
@@ -34,9 +37,14 @@ const ConceptSection = () => {
         <h3 className="font-sans text-sm font-bold text-theme-accent uppercase tracking-widest mb-3">Phần 1</h3>
         <h2 className="font-serif text-3xl md:text-5xl font-bold text-theme-text transition-colors duration-500">Khái niệm Tồn tại xã hội & Ý thức xã hội</h2>
       </div>
-      
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        <div className="concept-card bg-theme-bg rounded-3xl p-8 md:p-10 shadow-sm border border-theme-border hover:shadow-md transition-all">
+        <div className="concept-card bg-theme-bg rounded-3xl p-8 md:p-10 shadow-sm border border-theme-border hover:shadow-md transition-all flex flex-col">
+          <img
+            src="https://res.cloudinary.com/dbtjki0vq/image/upload/v1780123598/img_20250226083914_fujkna.jpg"
+            alt="Tồn tại xã hội"
+            className="w-full h-auto rounded-2xl mb-8 shadow-sm hover:scale-[1.02] transition-transform duration-500"
+          />
           <div className="flex items-center gap-4 mb-6">
             <div className="bg-theme-bg-alt p-3 rounded-full text-theme-accent">
               <Globe className="w-6 h-6" />
@@ -46,7 +54,7 @@ const ConceptSection = () => {
           <p className="text-theme-muted mb-6 leading-relaxed">
             Là toàn bộ sinh hoạt vật chất và những điều kiện khách quan quy định sự sinh tồn, phát triển của xã hội.
           </p>
-          <div className="space-y-4">
+          <div className="space-y-4 mt-auto">
             <h5 className="font-sans text-sm font-bold text-theme-text uppercase tracking-wide">3 yếu tố cơ bản cấu thành:</h5>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
@@ -65,7 +73,12 @@ const ConceptSection = () => {
           </div>
         </div>
 
-        <div className="concept-card bg-theme-bg rounded-3xl p-8 md:p-10 shadow-sm border border-theme-border hover:shadow-md transition-all">
+        <div className="concept-card bg-theme-bg rounded-3xl p-8 md:p-10 shadow-sm border border-theme-border hover:shadow-md transition-all flex flex-col">
+          <img
+            src="https://res.cloudinary.com/dbtjki0vq/image/upload/v1780123597/Painting_Of_Lenin_rngzuw.jpg"
+            alt="Ý thức xã hội"
+            className="w-full h-auto rounded-2xl mb-8 shadow-sm hover:scale-[1.02] transition-transform duration-500"
+          />
           <div className="flex items-center gap-4 mb-6">
             <div className="bg-theme-bg-alt p-3 rounded-full text-theme-accent">
               <Lightbulb className="w-6 h-6" />
@@ -75,7 +88,7 @@ const ConceptSection = () => {
           <p className="text-theme-muted mb-6 leading-relaxed">
             Là phương diện tinh thần của xã hội, nảy sinh từ Tồn tại xã hội và phản ánh Tồn tại xã hội trong những giai đoạn lịch sử nhất định.
           </p>
-          <div className="space-y-4">
+          <div className="space-y-4 mt-auto">
             <div className="p-4 bg-theme-bg-muted rounded-xl">
               <strong className="text-theme-text block mb-1">Biểu hiện:</strong>
               <span className="text-theme-muted text-sm">Học thuật, tư tưởng, văn hóa, tập tục, nếp sống...</span>
@@ -87,7 +100,7 @@ const ConceptSection = () => {
           </div>
         </div>
       </div>
-      
+
       <div className="concept-card bg-theme-bg rounded-3xl p-8 shadow-sm border border-theme-border max-w-4xl mx-auto">
         <h4 className="font-serif text-2xl font-bold text-theme-text mb-6">Các hình thái ý thức xã hội phổ biến</h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
