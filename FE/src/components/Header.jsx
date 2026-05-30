@@ -6,7 +6,8 @@ const Header = () => {
   const navLinks = [
     { name: "Khái niệm", href: "#khai-niem" },
     { name: "Biện chứng", href: "#bien-chung" },
-    { name: "Định hướng VN", href: "#dinh-huong" }
+    { name: "Định hướng VN", href: "#dinh-huong" },
+    { name: "FlipBook", href: "#flipbook" }
   ];
 
   return (
@@ -18,24 +19,23 @@ const Header = () => {
           <span>MÁC - LÊNIN</span>
         </h1>
       </div>
-      
+
       <nav className="hidden lg:flex items-center gap-8 font-sans font-medium text-[15px] text-[#3E2723]">
         {navLinks.map((link, index) => (
-          <a 
-            key={index} 
-            href={link.href} 
-            className={`transition-colors hover:text-[#C89B7B] ${
-              index === 0 
-                ? 'bg-[#C89B7B] text-white px-5 py-1.5 rounded-full hover:text-white shadow-sm' 
-                : ''
-            }`}
+          <a
+            key={index}
+            href={link.href}
+            className={`transition-colors hover:text-[#C89B7B] ${index === 0
+              ? 'bg-[#C89B7B] text-white px-5 py-1.5 rounded-full hover:text-white shadow-sm'
+              : ''
+              }`}
           >
             {link.name}
           </a>
         ))}
       </nav>
 
-      <button 
+      <button
         className="lg:hidden text-[#3E2723] p-2 hover:bg-[#F5E6D3] rounded-full transition-colors"
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         aria-label="Toggle menu"
@@ -46,13 +46,12 @@ const Header = () => {
       {isMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-[#FDFBF7] shadow-xl lg:hidden flex flex-col py-2 border-t border-[#EFEBE4] animate-in slide-in-from-top-2">
           {navLinks.map((link, index) => (
-            <a 
-              key={index} 
-              href={link.href} 
+            <a
+              key={index}
+              href={link.href}
               onClick={() => setIsMenuOpen(false)}
-              className={`w-full px-8 py-4 font-sans font-medium text-[#3E2723] hover:bg-[#F5E6D3] transition-colors ${
-                index === 0 ? 'text-[#C89B7B] bg-[#F9F4EE]' : ''
-              }`}
+              className={`w-full px-8 py-4 font-sans font-medium text-[#3E2723] hover:bg-[#F5E6D3] transition-colors ${index === 0 ? 'text-[#C89B7B] bg-[#F9F4EE]' : ''
+                }`}
             >
               {link.name}
             </a>
