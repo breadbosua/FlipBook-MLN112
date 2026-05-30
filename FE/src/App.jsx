@@ -5,7 +5,7 @@ import ConceptSection from './components/ConceptSection';
 import DialecticsSection from './components/DialecticsSection';
 import VietnamSection from './components/VietnamSection';
 import Footer from './components/Footer';
-import FlipBookPage from './components/FlipBookPage';
+import { BookPage } from './book/BookPage';
 import { ThemeProvider } from './themeContext';
 
 function AppContent() {
@@ -13,8 +13,11 @@ function AppContent() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.hash === '#flipbook') {
-        setCurrentView('flipbook');
+      if (window.location.hash === '#doc-sach' || window.location.hash === '#flipbook') {
+        setCurrentView('doc-sach');
+        window.scrollTo(0, 0);
+      } else if (window.location.hash === '#trien-lam-3d') {
+        setCurrentView('trien-lam-3d');
         window.scrollTo(0, 0);
       } else {
         setCurrentView('home');
@@ -25,8 +28,12 @@ function AppContent() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  if (currentView === 'flipbook') {
-    return <FlipBookPage />;
+  if (currentView === 'doc-sach') {
+    return <BookPage skipIntro={true} initialViewMode="reading" />;
+  }
+  
+  if (currentView === 'trien-lam-3d') {
+    return <BookPage skipIntro={true} initialViewMode="showcase" />;
   }
 
   return (

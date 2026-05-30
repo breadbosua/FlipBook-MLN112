@@ -22,7 +22,7 @@ export const PageMesh = React.forwardRef(({ position, frontContent, backContent,
   );
 });
 
-export const Book3D = () => {
+export const Book3D = ({ onBookClick }) => {
   const [hovered, setHovered] = useState(false);
   const [currentPage, setCurrentPage] = useState(0); 
   useCursor(hovered);
@@ -90,6 +90,7 @@ export const Book3D = () => {
   const handleClick = (e) => {
     e.stopPropagation();
     setCurrentPage((prev) => (prev + 1) % 5); 
+    if (typeof onBookClick === 'function') onBookClick();
   };
 
   return (

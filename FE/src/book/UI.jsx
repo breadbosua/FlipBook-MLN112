@@ -1,0 +1,221 @@
+import { atom, useAtom } from "jotai";
+import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
+
+// ── State atoms ──
+export const pageAtom = atom(0);
+export const viewModeAtom = atom("showcase"); // "showcase" | "reading"
+
+export const pages = [
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaDau" },
+  { front: "BiaDau", back: "BiaCuoi" },
+];
+
+const pageLabels = [
+  "Bìa",
+  "Trang 2",
+  "Trang 3",
+  "Trang 4",
+  "Trang 5",
+  "Trang 6",
+  "Trang 7",
+  "Trang 8",
+  "Trang 9",
+  "Trang 10",
+  "Bìa sau",
+];
+
+const pageTitles = [
+  null,
+  "Cơ sở lý luận",
+  "Tồn tại xã hội",
+  "Ý thức xã hội",
+  "Mối quan hệ biện chứng",
+  "Vai trò của tồn tại",
+  "Tính độc lập của ý thức",
+  "Sự tác động trở lại",
+  "Ý nghĩa phương pháp luận",
+  "Vận dụng thực tiễn",
+  null,
+];
+
+/* ── SVG Icons ── */
+const ChevronLeft = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="15 18 9 12 15 6" />
+  </svg>
+);
+
+const ChevronRight = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+);
+
+export const UI = () => {
+  const [page, setPage] = useAtom(pageAtom);
+  const [viewMode] = useAtom(viewModeAtom);
+
+  useEffect(() => {
+    const audio = new Audio("/audios/page-flip-01a.mp3");
+    audio.play().catch(() => {});
+  }, [page]);
+
+  const totalPages = pages.length + 1; // includes "bia sau"
+  const currentTitle = pageTitles[page] || null;
+
+  const BackButton = () => (
+    <div className="absolute top-6 left-6 md:top-10 md:left-12 z-50 pointer-events-auto">
+      <a 
+        href="#" 
+        className="group flex items-center gap-3 bg-[#F5E6D3]/80 backdrop-blur-md border border-[#C89B7B]/50 text-[#3E2723] px-5 py-2.5 rounded-full shadow-lg hover:bg-[#F5E6D3] hover:shadow-xl hover:border-[#C89B7B] transition-all duration-300"
+      >
+        <div className="bg-[#3E2723]/10 rounded-full p-1.5 group-hover:-translate-x-1 transition-transform">
+          <ArrowLeft className="w-4 h-4 text-[#3E2723]" />
+        </div>
+        <span className="tracking-wide text-sm pr-2 font-bold uppercase" style={{ fontFamily: 'Playfair Display, serif' }}>Trở về</span>
+      </a>
+    </div>
+  );
+
+  if (viewMode === "showcase") {
+    return (
+      <>
+        <BackButton />
+        <div className="pointer-events-none fixed inset-0 z-10 flex flex-col justify-end p-8 md:p-12">
+          <div className="pointer-events-auto max-w-lg animate-in fade-in slide-in-from-bottom-6 duration-1000">
+            <h2 
+              className="text-5xl md:text-7xl font-bold mb-4 tracking-wide drop-shadow-md" 
+              style={{ color: '#3E2723', fontFamily: 'Playfair Display, serif' }}
+            >
+              Triển Lãm <span className="text-[#B26644] italic">3D</span>
+            </h2>
+            <p 
+              className="text-lg md:text-xl mb-8 font-medium drop-shadow-sm" 
+              style={{ color: '#6D4C41', lineHeight: 1.8, fontFamily: 'Playfair Display, serif' }}
+            >
+              Khám phá các mô hình 3D trực quan về lý thuyết Tồn tại xã hội & Ý thức xã hội của Karl Marx.
+            </p>
+            <div className="flex gap-3 items-center">
+               <div className="h-1.5 w-16 bg-[#B26644] rounded-full shadow-sm" />
+               <div className="h-1.5 w-4 bg-[#C89B7B] rounded-full opacity-70" />
+               <div className="h-1.5 w-4 bg-[#C89B7B] rounded-full opacity-40" />
+            </div>
+          </div>
+        </div>
+
+        {/* Lenin Image on the right */}
+        <div className="pointer-events-none fixed bottom-0 right-0 z-0 animate-in fade-in slide-in-from-right-12 duration-[1500ms]">
+          <img 
+            src="/textures/lenin.jpg" 
+            alt="Lenin pointing"
+            className="h-[40vh] md:h-[55vh] object-contain opacity-90 drop-shadow-2xl mix-blend-multiply origin-bottom-right"
+            style={{ transform: 'translateX(-5%)' }}
+          />
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <BackButton />
+      <div className="center-spotlight" />
+      <div className="noise-overlay" />
+      <div className="vignette-overlay" />
+
+      <main className="pointer-events-none select-none z-10 fixed inset-0 flex justify-between flex-col">
+        {/* ── Header ── */}
+        <div className="pointer-events-auto flex items-center justify-between px-8 pt-24">
+          <div className="flex items-center gap-3">
+            <div
+              className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--gold-vintage)] bg-[var(--bg-vintage)]"
+            >
+              <span className="text-[var(--text-ink)] text-sm font-bold" style={{ fontFamily: 'Playfair Display, serif' }}>M</span>
+            </div>
+            <div>
+              <h1
+                className="text-sm font-semibold tracking-wider uppercase"
+                style={{ fontFamily: 'Playfair Display, serif', color: 'var(--text-ink)' }}
+              >
+                Karl Marx
+              </h1>
+              <p className="tracking-widest uppercase" style={{ color: 'var(--text-ink-muted)', fontSize: '10px' }}>
+               Ý Thức Xã Hội
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            {currentTitle && (
+              <div className="page-eyebrow hidden md:block">
+                <span className="accent">{String(page).padStart(2, '0')}</span>
+                <span style={{ margin: '0 6px', opacity: 0.3 }}>|</span>
+                {currentTitle}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ── Side Navigation Arrows ── */}
+        <div className="pointer-events-auto flex items-center justify-between px-4 absolute top-1/2 left-0 right-0 -translate-y-1/2">
+          <button
+            className="view-toggle"
+            style={{
+              padding: '10px',
+              opacity: page > 0 ? 1 : 0.3,
+              pointerEvents: page > 0 ? 'auto' : 'none',
+            }}
+            onClick={() => setPage(Math.max(0, page - 1))}
+          >
+            <ChevronLeft />
+          </button>
+          <button
+            className="view-toggle"
+            style={{
+              padding: '10px',
+              opacity: page < totalPages - 1 ? 1 : 0.3,
+              pointerEvents: page < totalPages - 1 ? 'auto' : 'none',
+            }}
+            onClick={() => setPage(Math.min(totalPages - 1, page + 1))}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+
+        <div className="w-full pointer-events-auto flex justify-center pb-6">
+          <div className="bg-[#F5E6D3] shadow-[0_8px_30px_rgba(62,39,35,0.25)] border-2 border-[#C89B7B] rounded-lg px-2 py-2 flex flex-col items-center gap-0 relative" style={{ maxWidth: '90vw' }}>
+            {/* Vintage inner border effect */}
+            <div className="absolute inset-1 border border-[#C89B7B]/40 rounded pointer-events-none"></div>
+            
+            <div className="flex items-center gap-1 overflow-x-auto px-1 scrollbar-hide relative z-10">
+              {[...Array(totalPages)].map((_, index) => (
+                <button
+                  key={index}
+                  className={`shrink-0 px-5 py-2 text-[13px] font-bold tracking-widest rounded transition-all duration-300 ${
+                    index === page
+                      ? "bg-[#3E2723] text-[#F5E6D3] shadow-inner"
+                      : "text-[#6D4C41] hover:text-[#3E2723] hover:bg-[#C89B7B]/20"
+                  }`}
+                  style={{ fontFamily: 'Playfair Display, serif' }}
+                  onClick={() => setPage(index)}
+                >
+                  {pageLabels[index]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </main>
+    </>
+  );
+};
+

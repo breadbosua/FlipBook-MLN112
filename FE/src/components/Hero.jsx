@@ -38,8 +38,8 @@ const Hero = () => {
           <a href="#khai-niem" className="inline-block bg-theme-primary text-white font-sans font-semibold text-[17px] px-8 py-3.5 rounded-full hover:bg-theme-primary-hover transition-all transform hover:-translate-y-0.5 shadow-md">
             Bắt đầu học ngay
           </a>
-          <a href="#flipbook" className="inline-block border-2 border-theme-primary text-theme-accent font-sans font-semibold text-[17px] px-8 py-3.5 rounded-full hover:bg-theme-bg-alt transition-all transform hover:-translate-y-0.5 shadow-sm">
-            Đọc với FlipBook
+          <a href="#doc-sach" className="inline-block border-2 border-theme-primary text-theme-accent font-sans font-semibold text-[17px] px-8 py-3.5 rounded-full hover:bg-theme-bg-alt transition-all transform hover:-translate-y-0.5 shadow-sm">
+            Đọc Sách
           </a>
         </div>
       </div>
