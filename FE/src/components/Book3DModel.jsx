@@ -1,20 +1,22 @@
-import React, { useRef, useState, useMemo, useEffect } from 'react';
+import React, { useRef, useMemo, useEffect, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Text, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
+import { useAtom } from 'jotai';
+import { pageAtom, viewModeAtom, pages } from '../book/UI';
 
-export const PageMesh = React.forwardRef(({ position, frontContent, backContent, color="#F9F4EE" }, ref) => {
+export const PageMesh = React.forwardRef(({ position, frontContent, backContent, color = "#F9F4EE" }, ref) => {
   return (
     <group position={position} ref={ref}>
       <mesh position={[1.8, 0, 0]}>
         <boxGeometry args={[3.6, 0.01, 4.8]} />
         <meshStandardMaterial color={color} roughness={0.9} />
-        
-        <group position={[0, 0.006, 0]} rotation={[-Math.PI/2, 0, 0]}>
+
+        <group position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           {frontContent}
         </group>
-        
-        <group position={[0, -0.006, 0]} rotation={[Math.PI/2, Math.PI, 0]}>
+
+        <group position={[0, -0.006, 0]} rotation={[Math.PI / 2, Math.PI, 0]}>
           {backContent}
         </group>
       </mesh>
@@ -23,9 +25,10 @@ export const PageMesh = React.forwardRef(({ position, frontContent, backContent,
 });
 
 export const Book3D = ({ onBookClick }) => {
-  const [hovered, setHovered] = useState(false);
-  const [currentPage, setCurrentPage] = useState(0); 
+  const [hovered, setHovered] = React.useState(false);
   useCursor(hovered);
+  const [page, setPage] = useAtom(pageAtom);
+  const [, setViewMode] = useAtom(viewModeAtom);
 
   const coverRef = useRef();
   const page1Ref = useRef();
@@ -33,13 +36,13 @@ export const Book3D = ({ onBookClick }) => {
   const page3Ref = useRef();
 
   const [coverTex, setCoverTex] = useState(null);
-  
+
   useEffect(() => {
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin('anonymous');
-    
+
     loader.load(
-      '/cover.png', 
+      '/cover.png',
       (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         setCoverTex(tex);
@@ -55,8 +58,8 @@ export const Book3D = ({ onBookClick }) => {
           undefined,
           () => {
             loader.load('https://images.unsplash.com/photo-1544928147-79a2dbc1f389?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', (tex) => {
-               tex.colorSpace = THREE.SRGBColorSpace;
-               setCoverTex(tex);
+              tex.colorSpace = THREE.SRGBColorSpace;
+              setCoverTex(tex);
             });
           }
         );
@@ -67,7 +70,7 @@ export const Book3D = ({ onBookClick }) => {
   const coverMaterials = useMemo(() => {
     const defaultColor = '#B26644';
     const insideColor = '#8D4B2D';
-    
+
     if (!coverTex) return new THREE.MeshStandardMaterial({ color: defaultColor });
     return [
       new THREE.MeshStandardMaterial({ color: defaultColor }),
@@ -81,21 +84,28 @@ export const Book3D = ({ onBookClick }) => {
 
   useFrame((state, delta) => {
     const damp = THREE.MathUtils.damp;
-    if (coverRef.current) coverRef.current.rotation.z = damp(coverRef.current.rotation.z, currentPage > 0 ? Math.PI / 1.15 : 0, 4, delta);
-    if (page1Ref.current) page1Ref.current.rotation.z = damp(page1Ref.current.rotation.z, currentPage > 1 ? Math.PI / 1.17 : 0, 4, delta);
-    if (page2Ref.current) page2Ref.current.rotation.z = damp(page2Ref.current.rotation.z, currentPage > 2 ? Math.PI / 1.19 : 0, 4, delta);
-    if (page3Ref.current) page3Ref.current.rotation.z = damp(page3Ref.current.rotation.z, currentPage > 3 ? Math.PI / 1.21 : 0, 4, delta);
+    // Map global `page` atom to the local book pages (0..4)
+    const localPage = Math.min(page, 4);
+    if (coverRef.current) coverRef.current.rotation.z = damp(coverRef.current.rotation.z, localPage > 0 ? Math.PI / 1.15 : 0, 4, delta);
+    if (page1Ref.current) page1Ref.current.rotation.z = damp(page1Ref.current.rotation.z, localPage > 1 ? Math.PI / 1.17 : 0, 4, delta);
+    if (page2Ref.current) page2Ref.current.rotation.z = damp(page2Ref.current.rotation.z, localPage > 2 ? Math.PI / 1.19 : 0, 4, delta);
+    if (page3Ref.current) page3Ref.current.rotation.z = damp(page3Ref.current.rotation.z, localPage > 3 ? Math.PI / 1.21 : 0, 4, delta);
   });
 
   const handleClick = (e) => {
     e.stopPropagation();
-    setCurrentPage((prev) => (prev + 1) % 5); 
+    // Switch to showcase view and advance the global page index.
+    setViewMode('showcase');
+    setPage((prev) => {
+      const next = (prev + 1) % (pages.length + 1); // cycle through all possible pages
+      return next;
+    });
     if (typeof onBookClick === 'function') onBookClick();
   };
 
   return (
-    <group 
-      onPointerOver={() => setHovered(true)} 
+    <group
+      onPointerOver={() => setHovered(true)}
       onPointerOut={() => setHovered(false)}
       onClick={handleClick}
       position={[0, -0.5, 0]}
@@ -109,10 +119,10 @@ export const Book3D = ({ onBookClick }) => {
       <mesh position={[0.1, 0.1, 0]}>
         <boxGeometry args={[3.8, 0.4, 4.8]} />
         <meshStandardMaterial color="#FDFBF7" roughness={1} />
-        <Text position={[0.1, 0.21, -0.5]} rotation={[-Math.PI/2, 0, 0]} fontSize={0.3} color="#B26644" fontWeight="bold">
+        <Text position={[0.1, 0.21, -0.5]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.3} color="#B26644" fontWeight="bold">
           HẾT CHƯƠNG 7
         </Text>
-        <Text position={[0.1, 0.21, 0.2]} rotation={[-Math.PI/2, 0, 0]} fontSize={0.15} color="#3E2723">
+        <Text position={[0.1, 0.21, 0.2]} rotation={[-Math.PI / 2, 0, 0]} fontSize={0.15} color="#3E2723">
           Chúc các bạn học tốt!
         </Text>
       </mesh>
@@ -122,8 +132,8 @@ export const Book3D = ({ onBookClick }) => {
         <meshStandardMaterial color="#8D4B2D" roughness={0.7} />
       </mesh>
 
-      <PageMesh 
-        ref={page3Ref} position={[-1.8, 0.31, 0]} 
+      <PageMesh
+        ref={page3Ref} position={[-1.8, 0.31, 0]}
         frontContent={
           <>
             <Text position={[0, 1.5, 0]} fontSize={0.25} color="#B26644" fontWeight="bold">MỐI QUAN HỆ BIỆN CHỨNG</Text>
@@ -142,8 +152,8 @@ export const Book3D = ({ onBookClick }) => {
         }
       />
 
-      <PageMesh 
-        ref={page2Ref} position={[-1.8, 0.32, 0]} 
+      <PageMesh
+        ref={page2Ref} position={[-1.8, 0.32, 0]}
         frontContent={
           <>
             <Text position={[0, 1.5, 0]} fontSize={0.3} color="#B26644" fontWeight="bold">TỒN TẠI XÃ HỘI</Text>
@@ -162,8 +172,8 @@ export const Book3D = ({ onBookClick }) => {
         }
       />
 
-      <PageMesh 
-        ref={page1Ref} position={[-1.8, 0.33, 0]} 
+      <PageMesh
+        ref={page1Ref} position={[-1.8, 0.33, 0]}
         frontContent={
           <>
             <Text position={[0, 1.5, 0]} fontSize={0.35} color="#B26644" fontWeight="bold">MỤC LỤC</Text>
