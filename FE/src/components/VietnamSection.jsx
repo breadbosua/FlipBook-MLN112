@@ -1,10 +1,32 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Target, Compass, Flag } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const VietnamSection = () => {
+  const container = useRef();
+
+  useGSAP(() => {
+    gsap.from('.vn-card', {
+      scale: 0.9,
+      y: 30,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.2,
+      ease: 'back.out(1.5)',
+      scrollTrigger: {
+        trigger: container.current,
+        start: 'top 80%',
+      }
+    });
+  }, { scope: container });
+
   return (
-    <section id="dinh-huong" className="px-6 md:px-12 lg:px-24 py-20 bg-[#FDFBF7]">
-      <div className="max-w-4xl mx-auto text-center mb-16">
+    <section ref={container} id="dinh-huong" className="px-6 md:px-12 lg:px-24 py-20 bg-[#FDFBF7]">
+      <div className="vn-card max-w-4xl mx-auto text-center mb-16">
         <h3 className="font-sans text-sm font-bold text-[#C89B7B] uppercase tracking-widest mb-3">Phần 3</h3>
         <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#3E2723]">Xây dựng nền tảng tinh thần VN hiện nay</h2>
         <p className="text-[#6D4C41] mt-4 max-w-2xl mx-auto">
@@ -13,7 +35,7 @@ const VietnamSection = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
+        <div className="vn-card flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
           <div className="bg-white p-4 rounded-full shadow-sm mb-6 text-[#B26644]">
             <Compass className="w-8 h-8" />
           </div>
@@ -23,7 +45,7 @@ const VietnamSection = () => {
           </p>
         </div>
 
-        <div className="flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
+        <div className="vn-card flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
           <div className="bg-white p-4 rounded-full shadow-sm mb-6 text-[#B26644]">
             <Target className="w-8 h-8" />
           </div>
@@ -33,7 +55,7 @@ const VietnamSection = () => {
           </p>
         </div>
 
-        <div className="flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
+        <div className="vn-card flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
           <div className="bg-white p-4 rounded-full shadow-sm mb-6 text-[#B26644]">
             <Flag className="w-8 h-8" />
           </div>
