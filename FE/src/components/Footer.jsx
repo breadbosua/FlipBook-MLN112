@@ -20,13 +20,13 @@ const Footer = () => {
           Nhận bài giảng mới
         </h5>
         <form className="relative flex items-center w-full" onSubmit={(e) => e.preventDefault()}>
-          <input 
-            type="email" 
-            placeholder="Nhập email của bạn" 
+          <input
+            type="email"
+            placeholder="Nhập email của bạn"
             className="w-full bg-white border border-[#EFEBE4] rounded-full py-3.5 pl-6 pr-14 outline-none font-sans text-[15px] text-[#3E2723] placeholder-[#A1887F] focus:border-[#C89B7B] focus:ring-1 focus:ring-[#C89B7B] transition-all shadow-sm"
             required
           />
-          <button 
+          <button
             type="submit"
             className="absolute right-1.5 top-1.5 bottom-1.5 bg-[#C89B7B] w-11 flex items-center justify-center rounded-full text-white hover:bg-[#B88A68] transition-colors shadow-sm"
             aria-label="Subscribe to newsletter"
@@ -35,9 +35,9 @@ const Footer = () => {
           </button>
         </form>
       </div>
-      
+
       <div className="w-full flex justify-center text-sm text-[#A1887F] font-sans md:hidden mt-2 pt-8 border-t border-[#EFEBE4]">
-        © 2024 - Triết học Mác-Lênin
+        © 2026 - Triết học Mác-Lênin
       </div>
     </footer>
   );
