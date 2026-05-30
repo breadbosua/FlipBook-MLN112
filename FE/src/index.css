@@ -3,7 +3,63 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply antialiased text-[#3E2723] bg-[#FDFBF7];
+  :root {
+    --color-bg: #FDFBF7;
+    --color-bg-alt: #F5E6D3;
+    --color-bg-muted: #F9F4EE;
+    --color-text: #3E2723;
+    --color-muted: #6D4C41;
+    --color-primary: #C89B7B;
+    --color-primary-hover: #B88A68;
+    --color-accent: #B26644;
+    --color-border: #EFEBE4;
+  }
+
+  .theme-latte {
+    --color-bg: #FDFBF7;
+    --color-bg-alt: #F5E6D3;
+    --color-bg-muted: #F9F4EE;
+    --color-text: #3E2723;
+    --color-muted: #6D4C41;
+    --color-primary: #C89B7B;
+    --color-primary-hover: #B88A68;
+    --color-accent: #B26644;
+    --color-border: #EFEBE4;
+  }
+
+  .theme-matcha {
+    --color-bg: #F7FDF9;
+    --color-bg-alt: #E3F5E7;
+    --color-bg-muted: #EEF9F1;
+    --color-text: #233E2A;
+    --color-muted: #416D4F;
+    --color-primary: #7BC890;
+    --color-primary-hover: #68B87C;
+    --color-accent: #44B263;
+    --color-border: #E4EFEB;
+  }
+
+  .theme-strawberry {
+    --color-bg: #FDF7F8;
+    --color-bg-alt: #F5E3E7;
+    --color-bg-muted: #F9EEF1;
+    --color-text: #3E2328;
+    --color-muted: #6D414B;
+    --color-primary: #C87B8E;
+    --color-primary-hover: #B8687B;
+    --color-accent: #B2445B;
+    --color-border: #EFE4E7;
+  }
+
+  .theme-taro {
+    --color-bg: #F9F7FD;
+    --color-bg-alt: #EBE3F5;
+    --color-bg-muted: #F1EEF9;
+    --color-text: #2B233E;
+    --color-muted: #51416D;
+    --color-primary: #9B7BC8;
+    --color-primary-hover: #8A68B8;
+    --color-accent: #7844B2;
+    --color-border: #E9E4EF;
   }
 }

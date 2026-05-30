@@ -1,45 +1,35 @@
 import React from 'react';
-import { Send } from 'lucide-react';
+import { BookOpen, Github, Mail, Linkedin } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="px-6 md:px-12 lg:px-24 py-16 bg-[#FDFBF7] border-t border-[#EFEBE4] flex flex-col md:flex-row justify-between items-start gap-12 lg:gap-24">
-      <div className="flex flex-col w-full md:w-auto">
-        <h5 className="font-sans font-bold text-[#3E2723] mb-6 uppercase text-[13px] tracking-[0.15em]">
-          Tài liệu học tập
-        </h5>
-        <div className="flex flex-col gap-3 font-sans text-[15px] text-[#3E2723] font-medium">
-          <a href="#khai-niem" className="hover:text-[#C89B7B] transition-colors">1. Khái niệm</a>
-          <a href="#bien-chung" className="hover:text-[#C89B7B] transition-colors">2. Biện chứng</a>
-          <a href="#dinh-huong" className="hover:text-[#C89B7B] transition-colors">3. Định hướng VN</a>
+    <footer className="w-full bg-theme-bg text-theme-text py-12 px-6 md:px-12 lg:px-24 border-t border-theme-border transition-colors duration-500">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+        
+        <div className="flex flex-col items-center md:items-start gap-4">
+          <div className="flex items-center gap-2">
+            <BookOpen className="w-6 h-6 text-theme-primary" />
+            <h2 className="font-serif text-xl font-bold tracking-wide">Triết học Mác-Lênin</h2>
+          </div>
+          <p className="text-theme-muted text-sm text-center md:text-left max-w-sm">
+            Portal học tập chuyên sâu, ứng dụng công nghệ 3D mang lại trải nghiệm khám phá kiến thức triết học sinh động và trực quan.
+          </p>
         </div>
-      </div>
 
-      <div className="w-full md:flex-1 max-w-sm">
-        <h5 className="font-sans font-bold text-[#3E2723] mb-6 uppercase text-[13px] tracking-[0.15em]">
-          Nhận bài giảng mới
-        </h5>
-        <form className="relative flex items-center w-full" onSubmit={(e) => e.preventDefault()}>
-          <input
-            type="email"
-            placeholder="Nhập email của bạn"
-            className="w-full bg-white border border-[#EFEBE4] rounded-full py-3.5 pl-6 pr-14 outline-none font-sans text-[15px] text-[#3E2723] placeholder-[#A1887F] focus:border-[#C89B7B] focus:ring-1 focus:ring-[#C89B7B] transition-all shadow-sm"
-            required
-          />
-          <button
-            type="submit"
-            className="absolute right-1.5 top-1.5 bottom-1.5 bg-[#C89B7B] w-11 flex items-center justify-center rounded-full text-white hover:bg-[#B88A68] transition-colors shadow-sm"
-            aria-label="Subscribe to newsletter"
-          >
-            <Send className="w-4 h-4 ml-[-2px]" />
-          </button>
-        </form>
-      </div>
-
-      <div className="w-full flex justify-center text-sm text-[#A1887F] font-sans md:hidden mt-2 pt-8 border-t border-[#EFEBE4]">
-        © 2026 - Triết học Mác-Lênin
+        <div className="flex gap-6">
+          <a href="#" className="w-10 h-10 rounded-full bg-theme-bg-muted flex items-center justify-center text-theme-muted hover:bg-theme-primary hover:text-white transition-all">
+            <Github className="w-5 h-5" />
+          </a>
+          <a href="#" className="w-10 h-10 rounded-full bg-theme-bg-muted flex items-center justify-center text-theme-muted hover:bg-theme-primary hover:text-white transition-all">
+            <Linkedin className="w-5 h-5" />
+          </a>
+          <a href="#" className="w-10 h-10 rounded-full bg-theme-bg-muted flex items-center justify-center text-theme-muted hover:bg-theme-primary hover:text-white transition-all">
+            <Mail className="w-5 h-5" />
+          </a>
+        </div>
       </div>
     </footer>
   );
 };
+
 export default Footer;

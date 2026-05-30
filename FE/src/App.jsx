@@ -6,36 +6,32 @@ import DialecticsSection from './components/DialecticsSection';
 import VietnamSection from './components/VietnamSection';
 import Footer from './components/Footer';
 import FlipBookPage from './components/FlipBookPage';
+import { ThemeProvider } from './themeContext';
 
-export default function App() {
+function AppContent() {
   const [currentView, setCurrentView] = useState('home');
 
   useEffect(() => {
     const handleHashChange = () => {
       if (window.location.hash === '#flipbook') {
         setCurrentView('flipbook');
-        window.scrollTo(0, 0); // Reset scroll khi vào trang fullscreen
+        window.scrollTo(0, 0);
       } else {
         setCurrentView('home');
       }
     };
-    
-    // Lắng nghe thay đổi url hash
     window.addEventListener('hashchange', handleHashChange);
-    handleHashChange(); // Chạy lúc mới load web
-    
+    handleHashChange();
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Render trang Fullscreen nếu bấm vào link #flipbook
   if (currentView === 'flipbook') {
     return <FlipBookPage />;
   }
 
-  // Render Landing Page bình thường
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#3E2723] selection:bg-[#C89B7B] selection:text-white scroll-smooth">
-      <div className="max-w-[1536px] mx-auto bg-[#FDFBF7] shadow-2xl relative overflow-hidden">
+    <div className="min-h-screen bg-theme-bg text-theme-text selection:bg-theme-primary selection:text-white scroll-smooth transition-colors duration-500">
+      <div className="max-w-[1536px] mx-auto bg-theme-bg shadow-2xl relative overflow-hidden transition-colors duration-500">
         <Header />
 
         <main>
@@ -47,10 +43,18 @@ export default function App() {
 
         <Footer />
 
-        <div className="hidden md:block text-center pb-8 bg-[#FDFBF7] text-[#A1887F] font-sans text-[13px]">
+        <div className="hidden md:block text-center pb-8 bg-theme-bg text-theme-muted font-sans text-[13px] transition-colors duration-500">
           © 2026 học Mác - Lênin. Học phần Sinh viên.
         </div>
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }

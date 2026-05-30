@@ -3,24 +3,24 @@ import { useFrame } from '@react-three/fiber';
 import { Text, useCursor } from '@react-three/drei';
 import * as THREE from 'three';
 
-export const PageMesh = React.forwardRef(({ position, frontContent, backContent, color="#F9F4EE" }, ref) => (
-  <group position={position} ref={ref}>
-    <mesh position={[1.8, 0, 0]}>
-      <boxGeometry args={[3.6, 0.01, 4.8]} />
-      <meshStandardMaterial color={color} roughness={0.9} />
-      
-      {/* Mặt trước của trang giấy */}
-      <group position={[0, 0.006, 0]} rotation={[-Math.PI/2, 0, 0]}>
-        {frontContent}
-      </group>
-      
-      {/* Mặt sau của trang giấy */}
-      <group position={[0, -0.006, 0]} rotation={[Math.PI/2, Math.PI, 0]}>
-        {backContent}
-      </group>
-    </mesh>
-  </group>
-));
+export const PageMesh = React.forwardRef(({ position, frontContent, backContent, color="#F9F4EE" }, ref) => {
+  return (
+    <group position={position} ref={ref}>
+      <mesh position={[1.8, 0, 0]}>
+        <boxGeometry args={[3.6, 0.01, 4.8]} />
+        <meshStandardMaterial color={color} roughness={0.9} />
+        
+        <group position={[0, 0.006, 0]} rotation={[-Math.PI/2, 0, 0]}>
+          {frontContent}
+        </group>
+        
+        <group position={[0, -0.006, 0]} rotation={[Math.PI/2, Math.PI, 0]}>
+          {backContent}
+        </group>
+      </mesh>
+    </group>
+  );
+});
 
 export const Book3D = () => {
   const [hovered, setHovered] = useState(false);
@@ -66,12 +66,14 @@ export const Book3D = () => {
 
   const coverMaterials = useMemo(() => {
     const defaultColor = '#B26644';
+    const insideColor = '#8D4B2D';
+    
     if (!coverTex) return new THREE.MeshStandardMaterial({ color: defaultColor });
     return [
       new THREE.MeshStandardMaterial({ color: defaultColor }),
       new THREE.MeshStandardMaterial({ color: defaultColor }),
       new THREE.MeshStandardMaterial({ color: '#ffffff', map: coverTex, roughness: 0.3 }),
-      new THREE.MeshStandardMaterial({ color: '#8D4B2D' }),
+      new THREE.MeshStandardMaterial({ color: insideColor }),
       new THREE.MeshStandardMaterial({ color: defaultColor }),
       new THREE.MeshStandardMaterial({ color: defaultColor })
     ];

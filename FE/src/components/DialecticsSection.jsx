@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
-import { ArrowRightLeft, Anchor, FastForward, History, Zap } from 'lucide-react';
+import { ArrowDownRight, RefreshCcw, TrendingUp } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,77 +10,82 @@ const DialecticsSection = () => {
   const container = useRef();
 
   useGSAP(() => {
-    gsap.from('.dialectic-item', {
+    const items = gsap.utils.toArray('.dia-item');
+    gsap.from(items, {
+      scrollTrigger: {
+        trigger: container.current,
+        start: 'top 75%'
+      },
       y: 40,
       opacity: 0,
       duration: 0.8,
-      stagger: 0.15,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: container.current,
-        start: 'top 75%',
-      }
+      stagger: 0.2,
+      ease: 'power2.out'
     });
   }, { scope: container });
 
   return (
-    <section ref={container} id="bien-chung" className="px-6 md:px-12 lg:px-24 py-20 bg-[#F5E6D3] relative">
-      <div className="dialectic-item max-w-4xl mx-auto text-center mb-16">
-        <h3 className="font-sans text-sm font-bold text-[#B26644] uppercase tracking-widest mb-3">Phần 2</h3>
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#3E2723]">Biện chứng giữa Tồn tại & Ý thức xã hội</h2>
+    <section id="bien-chung" ref={container} className="w-full px-6 md:px-12 lg:px-24 py-16 md:py-24 bg-theme-bg transition-colors duration-500">
+      <div className="dia-item max-w-4xl mx-auto text-center mb-16">
+        <h3 className="font-sans text-sm font-bold text-theme-accent uppercase tracking-widest mb-3">Phần 2</h3>
+        <h2 className="font-serif text-3xl md:text-5xl font-bold text-theme-text transition-colors duration-500">Mối quan hệ Biện chứng</h2>
       </div>
 
-      <div className="flex flex-col lg:flex-row gap-12 items-start">
-        <div className="dialectic-item w-full lg:w-1/3 bg-[#B26644] p-8 rounded-3xl text-white shadow-lg relative overflow-hidden">
-          <div className="absolute top-0 right-0 p-8 opacity-10">
-            <ArrowRightLeft className="w-32 h-32" />
+      <div className="max-w-5xl mx-auto space-y-12">
+        {/* Điểm 1 */}
+        <div className="dia-item bg-theme-bg-muted rounded-3xl p-8 md:p-12 relative overflow-hidden border border-theme-border">
+          <div className="absolute -right-10 -top-10 text-theme-bg-alt opacity-50">
+            <ArrowDownRight className="w-64 h-64" />
           </div>
-          <h4 className="font-serif text-2xl font-bold mb-6 relative z-10">Tồn tại xã hội QUYẾT ĐỊNH Ý thức xã hội</h4>
-          <p className="text-[#F9F4EE] mb-4 text-sm leading-relaxed relative z-10 font-medium">
-            Có cái vật chất trước thì mới nảy sinh ra cái tinh thần sau.
-          </p>
-          <p className="text-[#F9F4EE] text-sm leading-relaxed relative z-10 opacity-90">
-            Bản chất, nội dung và sự biến đổi của YTXH suy cho cùng đều do TTXH (đặc biệt là phương thức sản xuất) quyết định. Khi đời sống vật chất thay đổi thì tư tưởng, văn hóa sớm muộn cũng thay đổi theo.
-          </p>
+          <div className="relative z-10">
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-theme-accent mb-4">1. Tồn tại xã hội quyết định Ý thức xã hội</h3>
+            <p className="text-theme-text text-lg mb-6 max-w-2xl">
+              Ý thức xã hội chỉ là sự phản ánh của tồn tại xã hội. Tồn tại xã hội như thế nào thì ý thức xã hội như thế ấy.
+            </p>
+            <div className="bg-theme-bg p-5 rounded-2xl border-l-4 border-theme-primary inline-block max-w-2xl">
+              <p className="text-theme-muted italic">
+                Khi tồn tại xã hội (nhất là phương thức sản xuất) biến đổi thì những tư tưởng, lý luận, quan điểm của xã hội cũng tất yếu biến đổi theo.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div className="w-full lg:w-2/3">
-          <div className="dialectic-item mb-8">
-            <h4 className="font-serif text-2xl font-bold text-[#3E2723] mb-4">Tính độc lập tương đối của Ý thức xã hội</h4>
-            <p className="text-[#6D4C41] leading-relaxed">
-              Dù bị quyết định bởi TTXH, nhưng ý thức không phải là một "cái bóng" thụ động, nó có cuộc sống riêng qua 5 biểu hiện:
-            </p>
+        {/* Điểm 2 */}
+        <div className="dia-item bg-theme-bg-alt rounded-3xl p-8 md:p-12 border border-theme-border">
+          <div className="flex items-center gap-4 mb-8">
+            <div className="bg-theme-bg p-3 rounded-full text-theme-accent shadow-sm">
+              <RefreshCcw className="w-6 h-6" />
+            </div>
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-theme-text">2. Tính độc lập tương đối của Ý thức xã hội</h3>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="dialectic-item bg-white p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-              <Anchor className="w-6 h-6 text-[#C89B7B] mb-3" />
-              <strong className="text-[#3E2723] block mb-2">Tính lạc hậu</strong>
-              <p className="text-[#6D4C41] text-sm">Đời sống vật chất thay đổi rồi nhưng tư duy, thói quen cũ, hủ tục lạc hậu vẫn dai dẳng bám theo.</p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="bg-theme-bg p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+              <h4 className="font-bold text-theme-text mb-2 text-lg">Thường lạc hậu hơn</h4>
+              <p className="text-theme-muted text-sm">Nhiều thói quen, truyền thống, tư tưởng cũ vẫn tồn tại rất lâu dù cơ sở vật chất (TTXH) đã thay đổi.</p>
             </div>
-            
-            <div className="dialectic-item bg-white p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-              <FastForward className="w-6 h-6 text-[#C89B7B] mb-3" />
-              <strong className="text-[#3E2723] block mb-2">Tính vượt trước (tiên tiến)</strong>
-              <p className="text-[#6D4C41] text-sm">Những tư tưởng khoa học có khả năng đi trước thời đại, dự báo tương lai (dựa trên nền tảng thực tế).</p>
+            <div className="bg-theme-bg p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+              <h4 className="font-bold text-theme-text mb-2 text-lg">Có thể vượt trước</h4>
+              <p className="text-theme-muted text-sm">Khoa học, triết học có khả năng dự báo, chỉ đạo sự phát triển của xã hội trong tương lai.</p>
             </div>
-
-            <div className="dialectic-item bg-white p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-              <History className="w-6 h-6 text-[#C89B7B] mb-3" />
-              <strong className="text-[#3E2723] block mb-2">Tính kế thừa</strong>
-              <p className="text-[#6D4C41] text-sm">Ý thức thời sau kế thừa các giá trị, tư tưởng của các thời kỳ lịch sử trước đó.</p>
+            <div className="bg-theme-bg p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+              <h4 className="font-bold text-theme-text mb-2 text-lg">Có tính kế thừa</h4>
+              <p className="text-theme-muted text-sm">Các giai đoạn lịch sử sau luôn kế thừa những di sản tinh thần, văn hóa của thế hệ trước.</p>
             </div>
-
-            <div className="dialectic-item bg-white p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-              <ArrowRightLeft className="w-6 h-6 text-[#C89B7B] mb-3" />
-              <strong className="text-[#3E2723] block mb-2">Sự tác động qua lại</strong>
-              <p className="text-[#6D4C41] text-sm">Các hình thái YTXH tác động lẫn nhau (chính trị tác động pháp luật, đạo đức ảnh hưởng nghệ thuật...).</p>
+            <div className="bg-theme-bg p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+              <h4 className="font-bold text-theme-text mb-2 text-lg">Tác động qua lại</h4>
+              <p className="text-theme-muted text-sm">Chính trị, pháp quyền, đạo đức, nghệ thuật, tôn giáo... thường xuyên tương tác, ảnh hưởng lẫn nhau.</p>
             </div>
-
-            <div className="dialectic-item bg-[#3E2723] p-6 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform md:col-span-2 text-white">
-              <Zap className="w-6 h-6 text-[#F5E6D3] mb-3" />
-              <strong className="text-[#F5E6D3] block mb-2">Tính năng động (Tác động trở lại)</strong>
-              <p className="text-[#EFEBE4] text-sm">Tư tưởng tiến bộ, khoa học sẽ thúc đẩy xã hội phát triển qua hoạt động thực tiễn; ngược lại, tư tưởng phản tiến bộ sẽ kìm hãm xã hội.</p>
+            <div className="bg-theme-bg p-6 rounded-2xl shadow-sm md:col-span-2 lg:col-span-2 hover:-translate-y-1 transition-transform border border-theme-primary/30">
+              <div className="flex items-start gap-3">
+                <TrendingUp className="w-6 h-6 text-theme-accent shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-theme-text mb-2 text-lg">Tác động trở lại Tồn tại xã hội</h4>
+                  <p className="text-theme-muted text-sm">
+                    Đây là biểu hiện quan trọng nhất! Nếu ý thức xã hội tiến bộ (ví dụ: đường lối chính sách đúng đắn), nó sẽ thúc đẩy xã hội phát triển nhanh chóng. Ngược lại, tư tưởng bảo thủ sẽ kìm hãm xã hội.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

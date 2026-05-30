@@ -1,8 +1,7 @@
 import React, { useRef } from 'react';
-import { Target, Compass, Flag } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,58 +9,50 @@ const VietnamSection = () => {
   const container = useRef();
 
   useGSAP(() => {
-    gsap.from('.vn-card', {
-      scale: 0.9,
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.2,
-      ease: 'back.out(1.5)',
+    gsap.from('.vn-content', {
       scrollTrigger: {
         trigger: container.current,
-        start: 'top 80%',
-      }
+        start: 'top 80%'
+      },
+      scale: 0.95,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out'
     });
   }, { scope: container });
 
   return (
-    <section ref={container} id="dinh-huong" className="px-6 md:px-12 lg:px-24 py-20 bg-[#FDFBF7]">
-      <div className="vn-card max-w-4xl mx-auto text-center mb-16">
-        <h3 className="font-sans text-sm font-bold text-[#C89B7B] uppercase tracking-widest mb-3">Phần 3</h3>
-        <h2 className="font-serif text-3xl md:text-4xl font-bold text-[#3E2723]">Xây dựng nền tảng tinh thần VN hiện nay</h2>
-        <p className="text-[#6D4C41] mt-4 max-w-2xl mx-auto">
-          Tính tất yếu: Muốn xây dựng Chủ nghĩa xã hội thì tư tưởng và văn hóa phải "đi trước một bước" để làm bệ đỡ tinh thần.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="vn-card flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
-          <div className="bg-white p-4 rounded-full shadow-sm mb-6 text-[#B26644]">
-            <Compass className="w-8 h-8" />
-          </div>
-          <h4 className="font-bold text-[#3E2723] mb-4 text-lg">Kim chỉ nam</h4>
-          <p className="text-[#6D4C41] text-sm leading-relaxed">
-            Lấy chủ nghĩa Mác-Lênin và tư tưởng Hồ Chí Minh làm kim chỉ nam cho mọi hành động.
-          </p>
+    <section id="dinh-huong" ref={container} className="w-full px-6 md:px-12 lg:px-24 py-16 md:py-24 bg-theme-bg-muted transition-colors duration-500">
+      <div className="vn-content max-w-4xl mx-auto bg-theme-bg rounded-3xl p-8 md:p-12 shadow-xl border border-theme-border relative overflow-hidden">
+        {/* Nền họa tiết hoa văn mờ */}
+        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-theme-primary via-theme-accent to-theme-primary"></div>
+        
+        <div className="text-center mb-10">
+          <h3 className="font-sans text-sm font-bold text-theme-accent uppercase tracking-widest mb-3">Phần 3</h3>
+          <h2 className="font-serif text-3xl md:text-4xl font-bold text-theme-text transition-colors duration-500">Ý nghĩa phương pháp luận & Định hướng tại Việt Nam</h2>
         </div>
 
-        <div className="vn-card flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
-          <div className="bg-white p-4 rounded-full shadow-sm mb-6 text-[#B26644]">
-            <Target className="w-8 h-8" />
+        <div className="space-y-6">
+          <div className="p-6 bg-theme-bg-muted rounded-2xl">
+            <h4 className="font-bold text-theme-accent text-lg mb-2">1. Về mặt nhận thức</h4>
+            <p className="text-theme-muted leading-relaxed">
+              Phải quán triệt nguyên tắc khách quan: Mọi đường lối, chính sách, pháp luật đều phải xuất phát từ thực tế khách quan, từ điều kiện kinh tế - xã hội hiện tại, không được chủ quan duy ý chí.
+            </p>
           </div>
-          <h4 className="font-bold text-[#3E2723] mb-4 text-lg">Kết hợp hài hòa</h4>
-          <p className="text-[#6D4C41] text-sm leading-relaxed">
-            Kết hợp hài hòa giữa truyền thống (giá trị tinh hoa lịch sử) và hiện đại (tiếp thu tinh túy nhân loại).
-          </p>
+          
+          <div className="p-6 bg-theme-bg-muted rounded-2xl">
+            <h4 className="font-bold text-theme-accent text-lg mb-2">2. Về mặt thực tiễn (Công cuộc Đổi mới)</h4>
+            <ul className="list-disc list-inside text-theme-muted leading-relaxed space-y-2">
+              <li>Đảng ta khẳng định: Phát triển kinh tế là trọng tâm, xây dựng Đảng là then chốt.</li>
+              <li>Chủ trương xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc.</li>
+              <li>Phát huy truyền thống yêu nước, kết hợp với tinh hoa văn hóa nhân loại để tạo động lực tinh thần mạnh mẽ cho sự nghiệp công nghiệp hóa, hiện đại hóa đất nước.</li>
+            </ul>
+          </div>
         </div>
 
-        <div className="vn-card flex flex-col items-center text-center p-8 bg-[#F9F4EE] rounded-3xl border border-[#EFEBE4] hover:shadow-md transition-shadow">
-          <div className="bg-white p-4 rounded-full shadow-sm mb-6 text-[#B26644]">
-            <Flag className="w-8 h-8" />
-          </div>
-          <h4 className="font-bold text-[#3E2723] mb-4 text-lg">Khắc phục điểm yếu</h4>
-          <p className="text-[#6D4C41] text-sm leading-relaxed">
-            Xóa bỏ tư tưởng, tâm lý tiểu nông (ích kỷ, manh mún, tùy tiện, thiếu tác phong công nghiệp) để phù hợp với nền kinh tế thị trường.
+        <div className="mt-10 pt-8 border-t border-theme-border text-center">
+          <p className="font-serif text-xl md:text-2xl text-theme-text font-bold italic">
+            "Không có thực tiễn, lý luận chỉ là sáo rỗng. Không có lý luận, thực tiễn là mù quáng."
           </p>
         </div>
       </div>
