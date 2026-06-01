@@ -46,7 +46,7 @@ export const Experience = () => {
       {/* Post-processing Effects */}
       <EffectComposer>
         <Bloom 
-          luminanceThreshold={0.5} 
+          luminanceThreshold={1.5} 
           mipmapBlur 
           intensity={0.8} 
         />

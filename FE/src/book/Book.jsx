@@ -123,14 +123,14 @@ const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
       new MeshStandardMaterial({
         color: whiteColor,
         map: picture,
-        roughness: 0.1,
+        roughness: 1,
         emissive: emissiveColor,
         emissiveIntensity: 0,
       }),
       new MeshStandardMaterial({
         color: whiteColor,
         map: picture2,
-        roughness: 0.1,
+        roughness: 1,
         emissive: emissiveColor,
         emissiveIntensity: 0,
       }),

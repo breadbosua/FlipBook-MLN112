@@ -8,28 +8,21 @@ export const viewModeAtom = atom("showcase"); // "showcase" | "reading"
 
 export const pages = [
   { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "BiaDau", back: "BiaCuoi" },
+  { front: "1", back: "1.1" },
+  { front: "2", back: "1.2" },
+  { front: "3", back: "1.3" },
+  { front: "4", back: "1.4" },
+  { front: "5", back: "1.5" },
+  { front: "BiaCuoi", back: "BiaCuoi" },
 ];
 
 const pageLabels = [
   "Bìa",
+  "Trang 1",
   "Trang 2",
   "Trang 3",
   "Trang 4",
   "Trang 5",
-  "Trang 6",
-  "Trang 7",
-  "Trang 8",
-  "Trang 9",
-  "Trang 10",
   "Bìa sau",
 ];
 
@@ -40,10 +33,6 @@ const pageTitles = [
   "Ý thức xã hội",
   "Mối quan hệ biện chứng",
   "Vai trò của tồn tại",
-  "Tính độc lập của ý thức",
-  "Sự tác động trở lại",
-  "Ý nghĩa phương pháp luận",
-  "Vận dụng thực tiễn",
   null,
 ];
 
