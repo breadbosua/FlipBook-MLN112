@@ -71,7 +71,7 @@ export const UI = ({ isMobile = false }) => {
     <>
       <div className="absolute top-4 left-4 md:top-10 md:left-12 z-50 pointer-events-auto">
         <a
-          href="#"
+          href="#home"
           className="group flex items-center gap-2 md:gap-3 bg-[#F5E6D3]/80 backdrop-blur-md border border-[#C89B7B]/50 text-[#3E2723] px-3 md:px-5 py-2 md:py-2.5 rounded-full shadow-lg hover:bg-[#F5E6D3] hover:shadow-xl hover:border-[#C89B7B] transition-all duration-300"
         >
           <div className="bg-[#3E2723]/10 rounded-full p-1 group-hover:-translate-x-1 transition-transform">
@@ -208,8 +208,8 @@ export const UI = ({ isMobile = false }) => {
                 <button
                   key={index}
                   className={`shrink-0 px-3 md:px-5 py-2 text-[11px] md:text-[13px] font-bold tracking-widest rounded transition-all duration-300 ${index === page
-                      ? "bg-[#3E2723] text-[#F5E6D3] shadow-inner"
-                      : "text-[#6D4C41] hover:text-[#3E2723] hover:bg-[#C89B7B]/20"
+                    ? "bg-[#3E2723] text-[#F5E6D3] shadow-inner"
+                    : "text-[#6D4C41] hover:text-[#3E2723] hover:bg-[#C89B7B]/20"
                     }`}
                   style={{ fontFamily: 'Playfair Display, serif' }}
                   onClick={() => setPage(index)}
