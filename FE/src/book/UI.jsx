@@ -1,19 +1,24 @@
 import { atom, useAtom } from "jotai";
 import { useEffect } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Moon, Sun } from "lucide-react";
 
 // ── State atoms ──
 export const pageAtom = atom(0);
 export const viewModeAtom = atom("showcase"); // "showcase" | "reading"
+export const darkModeAtom = atom(false);
 
 export const pages = [
-  { front: "BiaDau", back: "BiaDau" },
-  { front: "1", back: "1.1" },
-  { front: "2", back: "1.2" },
-  { front: "3", back: "1.3" },
-  { front: "4", back: "1.4" },
-  { front: "5", back: "1.5" },
-  { front: "BiaCuoi", back: "BiaCuoi" },
+  { front: "BiaDau.png", back: "1.1.mp4" },
+  { front: "1.png", back: "1.2.png" },
+  { front: "2.png", back: "1.3.png" },
+  { front: "4.png", back: "1.4.png" },
+  { front: "5.png", back: "1.5.png" },
+  { front: "6.png", back: "1.6.png" },
+  { front: "7.png", back: "1.7.jpg" },
+  { front: "8.png", back: "1.8.png" },
+  { front: "9.png", back: "1.9.png" },
+  { front: "10.png", back: "1.10.jpg" },
+  { front: "BiaCuoi.png", back: "BiaCuoi.png" },
 ];
 
 const pageLabels = [
@@ -23,16 +28,16 @@ const pageLabels = [
   "Trang 3",
   "Trang 4",
   "Trang 5",
+  "Trang 6",
+  "Trang 7",
+  "Trang 8",
+  "Trang 9",
   "Bìa sau",
 ];
 
 const pageTitles = [
   null,
-  "Cơ sở lý luận",
-  "Tồn tại xã hội",
-  "Ý thức xã hội",
-  "Mối quan hệ biện chứng",
-  "Vai trò của tồn tại",
+ 
   null,
 ];
 
@@ -52,6 +57,7 @@ const ChevronRight = () => (
 export const UI = () => {
   const [page, setPage] = useAtom(pageAtom);
   const [viewMode] = useAtom(viewModeAtom);
+  const [darkMode, setDarkMode] = useAtom(darkModeAtom);
 
   useEffect(() => {
     const audio = new Audio("/audios/page-flip-01a.mp3");
@@ -62,17 +68,29 @@ export const UI = () => {
   const currentTitle = pageTitles[page] || null;
 
   const BackButton = () => (
-    <div className="absolute top-6 left-6 md:top-10 md:left-12 z-50 pointer-events-auto">
-      <a 
-        href="#" 
-        className="group flex items-center gap-3 bg-[#F5E6D3]/80 backdrop-blur-md border border-[#C89B7B]/50 text-[#3E2723] px-5 py-2.5 rounded-full shadow-lg hover:bg-[#F5E6D3] hover:shadow-xl hover:border-[#C89B7B] transition-all duration-300"
-      >
-        <div className="bg-[#3E2723]/10 rounded-full p-1.5 group-hover:-translate-x-1 transition-transform">
-          <ArrowLeft className="w-4 h-4 text-[#3E2723]" />
-        </div>
-        <span className="tracking-wide text-sm pr-2 font-bold uppercase" style={{ fontFamily: 'Playfair Display, serif' }}>Trở về</span>
-      </a>
-    </div>
+    <>
+      <div className="absolute top-6 left-6 md:top-10 md:left-12 z-50 pointer-events-auto">
+        <a 
+          href="#" 
+          className="group flex items-center gap-3 bg-[#F5E6D3]/80 backdrop-blur-md border border-[#C89B7B]/50 text-[#3E2723] px-5 py-2.5 rounded-full shadow-lg hover:bg-[#F5E6D3] hover:shadow-xl hover:border-[#C89B7B] transition-all duration-300"
+        >
+          <div className="bg-[#3E2723]/10 rounded-full p-1.5 group-hover:-translate-x-1 transition-transform">
+            <ArrowLeft className="w-4 h-4 text-[#3E2723]" />
+          </div>
+          <span className="tracking-wide text-sm pr-2 font-bold uppercase" style={{ fontFamily: 'Playfair Display, serif' }}>Trở về</span>
+        </a>
+      </div>
+      
+      <div className="absolute top-6 right-6 md:top-10 md:right-12 z-50 pointer-events-auto">
+        <button 
+          onClick={() => setDarkMode(!darkMode)}
+          className={`flex items-center justify-center p-3 rounded-full shadow-lg transition-all duration-500 border
+            ${darkMode ? 'bg-[#1a1a1a] text-[#F5E6D3] border-[#3E2723]' : 'bg-[#F5E6D3]/80 text-[#3E2723] border-[#C89B7B]/50 hover:bg-[#F5E6D3]'}`}
+        >
+          {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        </button>
+      </div>
+    </>
   );
 
   if (viewMode === "showcase") {
@@ -102,12 +120,12 @@ export const UI = () => {
         </div>
 
         {/* Lenin Image on the right */}
-        <div className="pointer-events-none fixed bottom-0 right-0 z-0 animate-in fade-in slide-in-from-right-12 duration-[1500ms]">
+        <div className="pointer-events-none fixed bottom-[5vh] right-0 z-0 animate-in fade-in slide-in-from-right-12 duration-[1500ms]">
           <img 
-            src="/textures/lenin.jpg" 
+            src="/textures/lenin.png" 
             alt="Lenin pointing"
             className="h-[40vh] md:h-[55vh] object-contain opacity-90 drop-shadow-2xl mix-blend-multiply origin-bottom-right"
-            style={{ transform: 'translateX(-5%)' }}
+            style={{ transform: 'translateX(-5%) translateY(-5%)' }}
           />
         </div>
       </>

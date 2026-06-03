@@ -1,4 +1,4 @@
-import { useCursor, useTexture } from "@react-three/drei";
+import { useCursor, useTexture, Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useAtom } from "jotai";
 import { easing } from "maath";
@@ -15,6 +15,7 @@ import {
   SRGBColorSpace,
   Uint16BufferAttribute,
   Vector3,
+  VideoTexture
 } from "three";
 import { degToRad } from "three/src/math/MathUtils.js";
 import { pageAtom, pages } from "./UI";
@@ -86,23 +87,77 @@ const pageMaterials = [
 ];
 
 pages.forEach((page) => {
-  useTexture.preload(`/textures/${page.front}.png`);
-  useTexture.preload(`/textures/${page.back}.png`);
+  if (!page.front.endsWith('.mp4')) useTexture.preload(`/textures/${page.front}`);
+  if (!page.back.endsWith('.mp4')) useTexture.preload(`/textures/${page.back}`);
 });
 
+// Helper component for loading textures properly
+const TextureLoader = ({ front, back, onLoaded }) => {
+  const frontIsVideo = front.endsWith('.mp4');
+  const backIsVideo = back.endsWith('.mp4');
+
+  const frontTex = frontIsVideo ? null : useTexture(`/textures/${front}`);
+  const backTex = backIsVideo ? null : useTexture(`/textures/${back}`);
+
+  useEffect(() => {
+    let fTex = frontTex;
+    let bTex = backTex;
+    let fVideo = null;
+    let bVideo = null;
+
+    if (frontIsVideo) {
+      fVideo = document.createElement('video');
+      fVideo.src = `/textures/${front}`;
+      fVideo.crossOrigin = "Anonymous";
+      fVideo.loop = true;
+      fVideo.muted = true;
+      fVideo.play();
+      fTex = new VideoTexture(fVideo);
+    }
+    if (backIsVideo) {
+      bVideo = document.createElement('video');
+      bVideo.src = `/textures/${back}`;
+      bVideo.crossOrigin = "Anonymous";
+      bVideo.loop = true;
+      bVideo.muted = true;
+      bVideo.play();
+      bTex = new VideoTexture(bVideo);
+    }
+    
+    if (fTex) fTex.colorSpace = SRGBColorSpace;
+    if (bTex) bTex.colorSpace = SRGBColorSpace;
+    
+    onLoaded([fTex, bTex]);
+    
+    return () => {
+      if (frontIsVideo && fTex) {
+        fTex.dispose();
+        fVideo.pause();
+        fVideo.remove();
+      }
+      if (backIsVideo && bTex) {
+        bTex.dispose();
+        bVideo.pause();
+        bVideo.remove();
+      }
+    };
+  }, [front, back, frontTex, backTex]); // onLoaded is a stable setState
+  
+  return null;
+}
+
 const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
-  const [picture, picture2] = useTexture([
-    `/textures/${front}.png`,
-    `/textures/${back}.png`,
-  ]);
-  picture.colorSpace = picture2.colorSpace = SRGBColorSpace;
+  const [textures, setTextures] = useState(null);
+  
   const group = useRef();
   const turnedAt = useRef(0);
   const lastOpened = useRef(opened);
-
   const skinnedMeshRef = useRef();
 
   const manualSkinnedMesh = useMemo(() => {
+    if (!textures) return null;
+    const [picture, picture2] = textures;
+    
     const bones = [];
     for (let i = 0; i <= PAGE_SEGMENTS; i++) {
       let bone = new Bone();
@@ -142,7 +197,8 @@ const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
     mesh.add(skeleton.bones[0]);
     mesh.bind(skeleton);
     return mesh;
-  }, []);
+  }, [textures]);
+
 
   // useHelper(skinnedMeshRef, SkeletonHelper, "red");
 
@@ -237,11 +293,39 @@ const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
         setHighlighted(false);
       }}
     >
-      <primitive
-        object={manualSkinnedMesh}
-        ref={skinnedMeshRef}
-        position-z={-number * PAGE_DEPTH + page * PAGE_DEPTH}
-      />
+      <TextureLoader front={front} back={back} onLoaded={setTextures} />
+      {manualSkinnedMesh && (
+        <primitive
+          object={manualSkinnedMesh}
+          ref={skinnedMeshRef}
+          position-z={-number * PAGE_DEPTH + page * PAGE_DEPTH}
+        />
+      )}
+      {number === 1 && page === 1 && (
+        <Html
+          transform
+          position={[PAGE_WIDTH / 2, PAGE_HEIGHT / 4, 0.01]}
+          rotation={[0, 0, 0]}
+          scale={0.0016}
+        >
+          <div 
+            className="p-1 bg-[#F5E6D3] border-2 border-[#C89B7B] rounded-md shadow-lg pointer-events-auto"
+            onPointerDown={(e) => e.stopPropagation()}
+            style={{ width: '568px', height: '323px' }}
+          >
+            <iframe
+              width="560"
+              height="315"
+              src="https://www.youtube.com/embed/Huz8lEqoaCM?si=Zvhpuzf4dOWiTZvz"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            ></iframe>
+          </div>
+        </Html>
+      )}
     </group>
   );
 };

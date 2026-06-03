@@ -47,13 +47,13 @@ const Hero = () => {
       <div className="hero-book-canvas w-full lg:w-[45%] h-[450px] md:h-[550px] lg:h-auto relative z-0 flex items-center justify-center hero-bg cursor-grab active:cursor-grabbing transition-colors duration-500">
         <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-theme-bg via-transparent to-transparent h-32 w-full lg:h-full lg:w-48 z-10 bottom-0 lg:left-0 pointer-events-none transition-colors duration-500"></div>
 
-        <Canvas camera={{ position: [-0.5, 1, (typeof window !== 'undefined' && window.innerWidth > 800) ? 5 : 9], fov: 45 }} className="w-full h-full outline-none">
-          <ambientLight intensity={1.5} />
-          <directionalLight position={[5, 10, 5]} intensity={2.5} color="#FDFBF7" />
-          <directionalLight position={[-10, 5, -5]} intensity={1} color="#C89B7B" />
+        <Canvas camera={{ position: [-0.5, 1, (typeof window !== 'undefined' && window.innerWidth > 800) ? 3.8 : 7], fov: 45 }} className="w-full h-full outline-none">
+          <ambientLight intensity={1.0} />
+          <directionalLight position={[5, 10, 5]} intensity={1.5} color="#FDFBF7" />
+          <directionalLight position={[-10, 5, -5]} intensity={0.8} color="#C89B7B" />
           <Suspense fallback={null}>
             <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
-              <group scale={[1.15, 1.15, 1.15]} position={[-0.1, -0.12, 0]}>
+              <group scale={[1.6, 1.6, 1.6]} position={[-0.1, -0.2, 0]}>
                 <Book />
               </group>
             </Float>

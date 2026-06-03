@@ -3,13 +3,14 @@ import { Canvas } from "@react-three/fiber";
 import { Suspense, useState, useEffect } from "react";
 import { useAtom } from "jotai";
 import { Experience } from "./Experience";
-import { UI, viewModeAtom, pageAtom } from "./UI";
+import { UI, viewModeAtom, pageAtom, darkModeAtom } from "./UI";
 import { IntroScreen } from "./IntroScreen";
 
 export const BookPage = ({ skipIntro = false, initialViewMode = "showcase" }) => {
   const [isStarted, setIsStarted] = useState(skipIntro);
   const [, setViewMode] = useAtom(viewModeAtom);
   const [, setPage] = useAtom(pageAtom);
+  const [darkMode] = useAtom(darkModeAtom);
 
   useEffect(() => {
     setViewMode(initialViewMode);
@@ -20,7 +21,7 @@ export const BookPage = ({ skipIntro = false, initialViewMode = "showcase" }) =>
     <>
       {!isStarted && <IntroScreen onEnter={() => setIsStarted(true)} />}
 
-      <div style={{ opacity: isStarted ? 1 : 0, transition: 'opacity 1s ease', width: '100%', height: '100vh', overflow: 'hidden', pointerEvents: isStarted ? 'auto' : 'none' }}>
+      <div style={{ opacity: isStarted ? 1 : 0, backgroundColor: darkMode ? '#121212' : 'transparent', transition: 'background-color 1s ease, opacity 1s ease', width: '100%', height: '100vh', overflow: 'hidden', pointerEvents: isStarted ? 'auto' : 'none' }}>
         <UI />
         <Loader />
         <Canvas

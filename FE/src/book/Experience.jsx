@@ -7,12 +7,12 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import { Book } from "./Book";
 import { ModelShowcase } from "./ModelShowcase";
 import { PageParticles } from "./PageParticles";
-import { viewModeAtom, pageAtom } from "./UI";
+import { viewModeAtom, pageAtom, darkModeAtom } from "./UI";
 
 /* ── Camera target positions ── */
-const SHOWCASE_POS = new THREE.Vector3(-0.8, 1.5, 4.5);
+const SHOWCASE_POS = new THREE.Vector3(-0.4, 1.2, 3.5);
 const READING_POS = new THREE.Vector3(0, 0.5, 3);
-const SHOWCASE_LOOKAT = new THREE.Vector3(-0.8, 0.7, 0);
+const SHOWCASE_LOOKAT = new THREE.Vector3(-0.4, 0.7, 0);
 const READING_LOOKAT = new THREE.Vector3(0, -0.1, 0);
 
 const CameraAnimator = () => {
@@ -38,6 +38,7 @@ const CameraAnimator = () => {
 
 export const Experience = () => {
   const [viewMode] = useAtom(viewModeAtom);
+  const [darkMode] = useAtom(darkModeAtom);
 
   return (
     <>
@@ -46,20 +47,20 @@ export const Experience = () => {
       {/* Post-processing Effects */}
       <EffectComposer>
         <Bloom 
-          luminanceThreshold={1.5} 
+          luminanceThreshold={darkMode ? 1.0 : 2.0} 
           mipmapBlur 
-          intensity={0.8} 
+          intensity={darkMode ? 1.2 : 0.1} 
         />
       </EffectComposer>
 
       {/* Magical Floating Dust */}
       {viewMode === 'showcase' && (
         <Sparkles 
-          count={250} 
+          count={darkMode ? 400 : 250} 
           scale={15} 
-          size={2} 
+          size={darkMode ? 3 : 2} 
           speed={0.3} 
-          opacity={0.5} 
+          opacity={darkMode ? 0.8 : 0.5} 
           color="#FFEAC4" 
         />
       )}
@@ -95,18 +96,19 @@ export const Experience = () => {
       />
 
       {/* Ambient environment */}
-      <Environment preset="apartment" />
+      <Environment preset="apartment" environmentIntensity={darkMode ? 0.2 : 0.5} />
 
       {/* Lights */}
       <spotLight
         position={[5, 10, 5]}
-        intensity={2.5}
+        intensity={darkMode ? 6.0 : 0.8}
         angle={0.3}
         penumbra={1}
         castShadow={false}
       />
       
-      <pointLight position={[-5, 5, -5]} intensity={1} color="#ffbbaa" />
+      <pointLight position={[-5, 5, -5]} intensity={darkMode ? 0.5 : 0.4} color="#ffbbaa" />
+      <ambientLight intensity={darkMode ? 0.4 : 0.6} />
 
       {/* ContactShadows */}
       <ContactShadows
