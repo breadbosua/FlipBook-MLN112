@@ -9,18 +9,22 @@ import { BookPage } from './book/BookPage';
 import { ThemeProvider } from './themeContext';
 
 function AppContent() {
-  const [currentView, setCurrentView] = useState('home');
+  const [currentView, setCurrentView] = useState('doc-sach');
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (window.location.hash === '#doc-sach' || window.location.hash === '#flipbook') {
+      if (window.location.hash === '#home') {
+        setCurrentView('home');
+        window.scrollTo(0, 0);
+      } else if (window.location.hash === '#doc-sach' || window.location.hash === '#flipbook') {
         setCurrentView('doc-sach');
         window.scrollTo(0, 0);
       } else if (window.location.hash === '#trien-lam-3d') {
         setCurrentView('trien-lam-3d');
         window.scrollTo(0, 0);
       } else {
-        setCurrentView('home');
+        setCurrentView('doc-sach');
+        window.scrollTo(0, 0);
       }
     };
     window.addEventListener('hashchange', handleHashChange);
@@ -31,7 +35,7 @@ function AppContent() {
   if (currentView === 'doc-sach') {
     return <BookPage skipIntro={true} initialViewMode="reading" />;
   }
-  
+
   if (currentView === 'trien-lam-3d') {
     return <BookPage skipIntro={true} initialViewMode="showcase" />;
   }
