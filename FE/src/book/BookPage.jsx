@@ -6,11 +6,24 @@ import { Experience } from "./Experience";
 import { UI, viewModeAtom, pageAtom, darkModeAtom } from "./UI";
 import { IntroScreen } from "./IntroScreen";
 
+const useIsMobile = () => {
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return isMobile;
+};
+
 export const BookPage = ({ skipIntro = false, initialViewMode = "showcase" }) => {
   const [isStarted, setIsStarted] = useState(skipIntro);
   const [, setViewMode] = useAtom(viewModeAtom);
   const [, setPage] = useAtom(pageAtom);
   const [darkMode] = useAtom(darkModeAtom);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     setViewMode(initialViewMode);
@@ -21,15 +34,16 @@ export const BookPage = ({ skipIntro = false, initialViewMode = "showcase" }) =>
     <>
       {!isStarted && <IntroScreen onEnter={() => setIsStarted(true)} />}
 
-      <div style={{ opacity: isStarted ? 1 : 0, backgroundColor: darkMode ? '#121212' : 'transparent', transition: 'background-color 1s ease, opacity 1s ease', width: '100%', height: '100vh', overflow: 'hidden', pointerEvents: isStarted ? 'auto' : 'none' }}>
-        <UI />
+      <div style={{ opacity: isStarted ? 1 : 0, backgroundColor: darkMode ? '#121212' : 'transparent', transition: 'background-color 1s ease, opacity 1s ease', width: '100%', height: '100dvh', overflow: 'hidden', pointerEvents: isStarted ? 'auto' : 'none' }}>
+        <UI isMobile={isMobile} />
         <Loader />
         <Canvas
+          className="touch-none"
           shadows={false}
-          dpr={[1, 1.5]}
+          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{
-            position: [-0.5, 1, window.innerWidth > 800 ? 4 : 9],
-            fov: 45,
+            position: isMobile ? [0, 0.95, 5.8] : [-0.5, 1, 4],
+            fov: isMobile ? 52 : 45,
           }}
           gl={{
             antialias: true,
@@ -39,7 +53,7 @@ export const BookPage = ({ skipIntro = false, initialViewMode = "showcase" }) =>
         >
           <group position-y={0}>
             <Suspense fallback={null}>
-              <Experience />
+              <Experience isMobile={isMobile} />
             </Suspense>
           </group>
         </Canvas>

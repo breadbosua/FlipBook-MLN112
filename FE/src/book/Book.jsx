@@ -123,12 +123,12 @@ const TextureLoader = ({ front, back, onLoaded }) => {
       bVideo.play();
       bTex = new VideoTexture(bVideo);
     }
-    
+
     if (fTex) fTex.colorSpace = SRGBColorSpace;
     if (bTex) bTex.colorSpace = SRGBColorSpace;
-    
+
     onLoaded([fTex, bTex]);
-    
+
     return () => {
       if (frontIsVideo && fTex) {
         fTex.dispose();
@@ -142,13 +142,13 @@ const TextureLoader = ({ front, back, onLoaded }) => {
       }
     };
   }, [front, back, frontTex, backTex]); // onLoaded is a stable setState
-  
+
   return null;
 }
 
-const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
+const Page = ({ number, front, back, page, opened, bookClosed, isMobile = false, ...props }) => {
   const [textures, setTextures] = useState(null);
-  
+
   const group = useRef();
   const turnedAt = useRef(0);
   const lastOpened = useRef(opened);
@@ -157,7 +157,7 @@ const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
   const manualSkinnedMesh = useMemo(() => {
     if (!textures) return null;
     const [picture, picture2] = textures;
-    
+
     const bones = [];
     for (let i = 0; i <= PAGE_SEGMENTS; i++) {
       let bone = new Bone();
@@ -306,16 +306,15 @@ const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
           transform
           position={[PAGE_WIDTH / 2, PAGE_HEIGHT / 4, 0.01]}
           rotation={[0, 0, 0]}
-          scale={0.0016}
+          scale={isMobile ? 0.00105 : 0.0016}
         >
-          <div 
+          <div
             className="p-1 bg-[#F5E6D3] border-2 border-[#C89B7B] rounded-md shadow-lg pointer-events-auto"
             onPointerDown={(e) => e.stopPropagation()}
-            style={{ width: '568px', height: '323px' }}
+            style={{ width: isMobile ? '88vw' : '568px', height: isMobile ? '49.5vw' : '323px', maxWidth: isMobile ? '560px' : '568px', maxHeight: isMobile ? '315px' : '323px' }}
           >
             <iframe
-              width="560"
-              height="315"
+              className="w-full h-full"
               src="https://www.youtube.com/embed/Huz8lEqoaCM?si=Zvhpuzf4dOWiTZvz"
               title="YouTube video player"
               frameBorder="0"
@@ -330,7 +329,7 @@ const Page = ({ number, front, back, page, opened, bookClosed, ...props }) => {
   );
 };
 
-export const Book = ({ ...props }) => {
+export const Book = ({ isMobile = false, ...props }) => {
   const [page] = useAtom(pageAtom);
   const [delayedPage, setDelayedPage] = useState(page);
 
@@ -371,6 +370,7 @@ export const Book = ({ ...props }) => {
           number={index}
           opened={delayedPage > index}
           bookClosed={delayedPage === 0 || delayedPage === pages.length}
+          isMobile={isMobile}
           {...pageData}
         />
       ))}
