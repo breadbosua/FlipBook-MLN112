@@ -6,8 +6,8 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navLinks = [
     { name: "Khái niệm", href: "#khai-niem" },
-    { name: "Biện chứng", href: "#bien-chung" },
-    { name: "Định hướng VN", href: "#dinh-huong" },
+    // { name: "Biện chứng", href: "#bien-chung" },
+    // { name: "Định hướng VN", href: "#dinh-huong" },
     { name: "Đọc sách", href: "#doc-sach" },
     { name: "Triển lãm 3D", href: "#trien-lam-3d" }
   ];
